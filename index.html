@@ -188,7 +188,7 @@ const AULAS={
  cajado:{lv:10,como:'arco',fala:['Cajado começa como arco: madeira e faca.','Depois vem a parte que eu nunca entendi direito. Magia.'],mudou:'Mistura madeira, metal e cristal, e tem uma etapa nova: a runa.',
   et:{fornalha:'É só o encaixe do cristal. Pouco metal, mão leve.',entalhe:'Igual ao arco: corte por cima das duas linhas.',runa:'Novidade! Siga o traço sem levantar a mão. O cristal sente.',montagem:'Encaixe de metal no topo, cristal por cima. Retinho.'},demo:['runa','montagem'],kit:{cobre:1,freixo:2,quartzo:1},fim:'Está zumbindo. Acho que isso é bom.'},
  varinha:{lv:0,como:'arco',fala:['Varinha. O trabalho mais fino desta oficina.','A pedra chega vazia e cinza. Quem acende é você.'],mudou:'Madeira fina, punho de couro e uma pedra que você mesmo encanta.',
-  et:{entalhe:'Igual ao arco, só que bem mais fina. Corte por cima das duas linhas.',pega:'Novidade! Enrole a tira de couro para cima e para baixo, um ponto de cada vez.',encanto:'Novidade! Desenhe o símbolo por cima da pedra. Ela acorda com o desenho.',montagem:'A pedra entra na base do punho, e o fio de cobre segura.'},demo:['pega','encanto'],kit:{freixo:1,couro:1,mana:1},fim:'Acendeu. Não aponte isso para a minha barba.'},
+  et:{entalhe:'Igual ao arco, só que bem mais fina. Corte por cima das duas linhas.',pega:'Novidade! Enrole a tira de couro para cima e para baixo, um ponto de cada vez.',encanto:'Novidade! Desenhe o símbolo por cima da pedra. Ela acorda com o desenho.',montagem:'Primeiro o suporte de cobre na base do punho. Depois a pedra encaixa nele.'},demo:['pega','encanto'],kit:{freixo:1,couro:1,mana:1},fim:'Acendeu. Não aponte isso para a minha barba.'},
  escudo:{lv:6,como:'machado',fala:['Escudo é uma porta que anda com você.','São duas fundições: o miolo e o aro. Depois, martelo.'],mudou:'Passa duas vezes na fornalha, e o aro é preso na martelada.',
   et:{fornalha:'Primeiro o miolo, a bola de metal do meio. Molde pequeno, mão leve.',aro:'Agora o aro, que vai em volta. Dá para usar outro metal.',cravar:'Ponha o miolo no centro. Depois bata em cada rebite do aro com a força certa.'},demo:['cravar'],kit:{cobre:3,freixo:2},fim:'Pode jogar pedra. Quer dizer, não jogue.'},
 };
@@ -336,7 +336,7 @@ const ITEM={
   P:{haste:{m:'haste',d:'M-11 -96 C-20 0 -6 80 -14 216 H13 C18 80 4 0 12 -96Z',det:'veio'},
      cristal:{m:'cristal',d:'M0 -236 L32 -192 L22 -132 L0 -112 L-22 -132 L-32 -192Z',det:'cristal'},
      enc:{m:'metal',d:'M-26 -80 L-46 -128 L-30 -156 L-20 -122 C-10 -114 10 -114 20 -122 L30 -156 L46 -128 L26 -80 C10 -72 -10 -72 -26 -80Z'}},ordem:['haste','cristal','enc']},
- varinha:{rot:Math.PI,s:1.12,base:['haste','pega'],drops:['pedra','fio'],
+ varinha:{rot:Math.PI,s:1.12,base:['haste','pega'],drops:['fio','pedra'],
   P:{haste:{m:'haste',d:'M0 -176 L5 -162 L11 150 H-11 L-5 -162Z'},pega:{m:'pega',d:'M-17 54 H17 L18 166 H-18Z'},pedra:{m:'pedra',d:'M0 170 L22 195 L0 241 L-22 195Z'},fio:{m:'fio',d:'M-17 146 H17 V176 L26 205 H-26 L-17 176Z'}},ordem:['haste','pega','pedra','fio']},
  escudo:{rot:0,s:1.2,base:['corpo'],drops:['umbo','aro'],cast:{k:'umbo',rot:0,s:1.9,cx:0,cy:0,L:117},
   P:{corpo:{m:'corpo',d:'M-132 0 a132 132 0 1 0 264 0 a132 132 0 1 0 -264 0Z'},aro:{m:'aro',d:'M-152 0 a152 152 0 1 0 304 0 a152 152 0 1 0 -304 0Z'},umbo:{m:'metal',d:'M-58 0 a58 58 0 1 0 116 0 a58 58 0 1 0 -116 0Z'}},ordem:['corpo','aro','umbo']},
@@ -1287,7 +1287,7 @@ const TUT=[
 async function inicia(){ajusta();for(const k of ['quadro','perg','placa','bt','btv','btr','esc'])document.documentElement.style.setProperty('--'+k,`url(${SPRS['ui_'+k]})`);await Promise.all([document.fonts.load('30px "Lilita One"'),document.fonts.load('700 20px "Baloo 2"'),...Object.keys(SPRS).map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=SPRS[k];IMG[k]=i;}))]);$('#carr').remove();Som.vol=lePref('vol',.7);Som.mus=lePref('mus',.5);bloq=BLOQ();menu();requestAnimationFrame(quadro);}
 addEventListener('beforeunload',salva);addEventListener('visibilitychange',()=>{if(document.hidden)salva();});
 // ===== APLICATIVO: instalar no iPhone/PC e se atualizar sozinho (só no endereço próprio do jogo; no Claude fica desligado) =====
-const VERSAO='0.0.16',NOAPP=!!window.FORJA_APP,instalado=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
+const VERSAO='0.0.17',NOAPP=!!window.FORJA_APP,instalado=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
 let convite=null,novaV=null,_bx=false;
 if(NOAPP){
  navigator.serviceWorker?.register('sw.js').catch(()=>{});
