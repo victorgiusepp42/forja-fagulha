@@ -1287,7 +1287,7 @@ const TUT=[
 async function inicia(){ajusta();for(const k of ['quadro','perg','placa','bt','btv','btr','esc'])document.documentElement.style.setProperty('--'+k,`url(${SPRS['ui_'+k]})`);await Promise.all([document.fonts.load('30px "Lilita One"'),document.fonts.load('700 20px "Baloo 2"'),...Object.keys(SPRS).map(k=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=SPRS[k];IMG[k]=i;}))]);$('#carr').remove();Som.vol=lePref('vol',.7);Som.mus=lePref('mus',.5);bloq=BLOQ();menu();requestAnimationFrame(quadro);}
 addEventListener('beforeunload',salva);addEventListener('visibilitychange',()=>{if(document.hidden)salva();});
 // ===== APLICATIVO: instalar no iPhone/PC e se atualizar sozinho (só no endereço próprio do jogo; no Claude fica desligado) =====
-const VERSAO='0.0.17',NOAPP=!!window.FORJA_APP,instalado=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
+const VERSAO='0.1.0',NOAPP=!!window.FORJA_APP,instalado=()=>matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone===true;
 let convite=null,novaV=null,_bx=false;
 if(NOAPP){
  navigator.serviceWorker?.register('sw.js').catch(()=>{});
